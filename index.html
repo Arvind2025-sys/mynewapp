@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genius - Modern Accounting Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Left Side: Data Panel -->
+        <div class="panel data-panel">
+            <header class="panel-header">
+                <h2>Genius Business Accounting</h2>
+                <span class="status-badge" id="total-books">E: drive has 0 sets of books</span>
+            </header>
+            
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Financial Period</th>
+                            <th>Type</th>
+                            <th>Code</th>
+                        </tr>
+                    </thead>
+                    <tbody id="company-rows">
+                        <!-- Data will be inserted via script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right Side: 3D Control Panel -->
+        <div class="panel control-panel">
+            <div class="brand-section">
+                <h1 class="logo-text">Genius</h1>
+                <p class="sub-text">INFOSYS PVT. LTD.</p>
+            </div>
+
+            <!-- LOGIN ACTION BUTTON (NEW) -->
+            <button class="btn-login-main" id="main-login-btn">🔐 LOGIN TO SELECTED COMPANY</button>
+
+            <div class="grid-buttons">
+                <button class="btn-3d"><span>About Us</span></button>
+                <button class="btn-3d"><span>Upgrade DB</span></button>
+                <button class="btn-3d primary" id="add-company-btn"><span>Add Company</span></button>
+                <button class="btn-3d"><span>Create Year</span></button>
+                <button class="btn-3d"><span>Incorporate Data</span></button>
+                <button class="btn-3d"><span>Accounting Years</span></button>
+                <button class="btn-3d"><span>Check Updates</span></button>
+                <button class="btn-3d danger" id="delete-company-btn"><span>Delete Company</span></button>
+            </div>
+
+            <div class="footer-info">
+                <div class="info-card">
+                    <p class="user-name">👤 Amarjit Singh</p>
+                    <p class="user-phone">📞 98149-24096</p>
+                </div>
+                <div class="validity-badge">
+                    Validity: 30.06.2026
+                </div>
+                <button class="btn-exit" id="exit-btn">Exit System</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D POPUP MODAL (Add Company Form) -->
+    <div class="modal-overlay" id="company-modal">
+        <div class="modal-box">
+            <div class="modal-header">Create New Company</div>
+            <div class="form-group">
+                <label>Company Name:</label>
+                <input type="text" id="modal-name" placeholder="e.g. KARAN FABRICS" required>
+            </div>
+            <div class="form-group">
+                <label>Start Date:</label>
+                <input type="date" id="modal-start" value="2026-04-01">
+            </div>
+            <div class="form-group">
+                <label>End Date:</label>
+                <input type="date" id="modal-end" value="2027-03-31">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="modal-cancel">Exit</button>
+                <button class="modal-btn ok" id="modal-ok">Ok</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D POPUP MODAL (Company Login Form - NEW) -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal-box" style="border-color: var(--accent-green);">
+            <div class="modal-header" style="color: var(--accent-green);">🔐 Company Security Login</div>
+            
+            <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 6px; margin-bottom: 15px; text-align: center;">
+                <h3 id="login-comp-name" style="color: white; margin-bottom: 4px;">COMPANY NAME</h3>
+                <p id="login-comp-code" style="font-size: 0.85rem; color: var(--accent-blue);">Code: 0000</p>
+            </div>
+
+            <div class="form-group">
+                <label>User Name:</label>
+                <input type="text" id="login-username" placeholder="Enter Username" value="admin">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="login-password" placeholder="Enter Password" value="1234">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn cancel" id="login-cancel">Back</button>
+                <button class="modal-btn ok" id="login-submit" style="background: var(--accent-green);">Access System</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
